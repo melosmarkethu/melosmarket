@@ -1082,6 +1082,8 @@ textarea:focus {
 ) {
   position: relative;
   overflow: hidden;
+  border-color: rgba(185, 35, 54, 0.34);
+  box-shadow: inset 0 0 0 1px rgba(255, 214, 91, 0.16), var(--shadow);
 }
 
 .christmas-theme :where(
@@ -1109,35 +1111,55 @@ textarea:focus {
   right: 0;
   left: 0;
   z-index: 2;
-  height: 20px;
+  height: 24px;
   content: '';
   background:
-    radial-gradient(circle at 4% 40%, #d62839 0 3px, transparent 3.5px),
-    radial-gradient(circle at 16% 58%, #f5c542 0 3px, transparent 3.5px),
-    radial-gradient(circle at 28% 42%, #d62839 0 3px, transparent 3.5px),
-    radial-gradient(circle at 40% 58%, #f5c542 0 3px, transparent 3.5px),
-    radial-gradient(circle at 52% 42%, #d62839 0 3px, transparent 3.5px),
-    radial-gradient(circle at 64% 58%, #f5c542 0 3px, transparent 3.5px),
-    radial-gradient(circle at 76% 42%, #d62839 0 3px, transparent 3.5px),
-    radial-gradient(circle at 88% 58%, #f5c542 0 3px, transparent 3.5px),
-    radial-gradient(circle at 98% 42%, #d62839 0 3px, transparent 3.5px),
-    repeating-linear-gradient(165deg, transparent 0 5px, #1f6b3b 6px 8px, #2e8b57 9px 11px, transparent 12px 16px);
+    radial-gradient(circle at 4% 40%, #e52335 0 3px, transparent 3.7px),
+    radial-gradient(circle at 16% 58%, #ffd45b 0 3px, transparent 3.7px),
+    radial-gradient(circle at 28% 42%, #e52335 0 3px, transparent 3.7px),
+    radial-gradient(circle at 40% 58%, #ffd45b 0 3px, transparent 3.7px),
+    radial-gradient(circle at 52% 42%, #e52335 0 3px, transparent 3.7px),
+    radial-gradient(circle at 64% 58%, #ffd45b 0 3px, transparent 3.7px),
+    radial-gradient(circle at 76% 42%, #e52335 0 3px, transparent 3.7px),
+    radial-gradient(circle at 88% 58%, #ffd45b 0 3px, transparent 3.7px),
+    radial-gradient(circle at 98% 42%, #e52335 0 3px, transparent 3.7px),
+    repeating-linear-gradient(165deg, transparent 0 5px, #7d1827 6px 8px, #b92538 9px 11px, #1d6b3d 12px 14px, transparent 15px 19px);
   background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 18px 18px;
-  box-shadow: 0 3px 8px rgba(17, 91, 47, 0.18);
+  box-shadow: 0 3px 8px rgba(125, 24, 39, 0.22);
   pointer-events: none;
+  animation: christmas-light-twinkle 2.4s ease-in-out infinite alternate;
 }
 
 .christmas-theme :where(.worker-card, .job-row, .supplier-card, .promotion-card, .reference-card, .review-card)::after {
   position: absolute;
-  right: -17px;
-  bottom: -31px;
-  width: 108px;
-  height: 108px;
-  border: 16px dotted rgba(25, 122, 64, 0.14);
-  border-radius: 50%;
+  right: -14px;
+  bottom: -18px;
+  z-index: 0;
+  width: 124px;
+  height: 148px;
   content: '';
+  background:
+    radial-gradient(circle at 50% 10%, #ffe994 0 5px, transparent 5.5px),
+    radial-gradient(circle at 35% 44%, #e42538 0 5px, transparent 5.5px),
+    radial-gradient(circle at 65% 52%, #ffd45b 0 5px, transparent 5.5px),
+    radial-gradient(circle at 48% 68%, #e42538 0 5px, transparent 5.5px),
+    linear-gradient(135deg, #0d5c34, #23844d 48%, #0a4b2b);
+  clip-path: polygon(50% 0, 100% 77%, 79% 77%, 100% 100%, 0 100%, 21% 77%, 0 77%);
+  filter: drop-shadow(0 10px 12px rgba(13, 92, 52, 0.2));
+  opacity: 0.94;
   pointer-events: none;
-  transform: rotate(12deg);
+  transform: rotate(3deg);
+}
+
+@keyframes christmas-light-twinkle {
+  from { filter: brightness(0.96) saturate(0.94); }
+  to { filter: brightness(1.13) saturate(1.14); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .christmas-theme :where(.search-panel, .problem-panel, .steps-panel, .worker-card, .job-row, .worker-signup, .campaign-card, .dashboard-panel, .supplier-card, .supplier-profile-hero, .promotion-card, .admin-panel, .profile-hero, .profile-panel, .reference-card, .review-card, .completion-card, .trial-card)::before {
+    animation: none;
+  }
 }
 
 .christmas-theme :where(
