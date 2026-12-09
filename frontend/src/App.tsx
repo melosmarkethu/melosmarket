@@ -4605,7 +4605,10 @@ function App() {
     <main className="page-shell">
       <header className="site-header">
         <a className="brand" href="#top" aria-label="Melos Market főoldal">
-          <img className="brand-logo" src="/melosmarket-logo.png" alt="Melos Market" />
+          <span className="brand-logo-wrap">
+            <img className="brand-logo" src="/melosmarket-logo.png" alt="Melos Market" />
+            <span className="brand-logo-star" aria-hidden="true" />
+          </span>
         </a>
 
         <DailyViewCounter apiBaseUrl={apiBaseUrl} />
