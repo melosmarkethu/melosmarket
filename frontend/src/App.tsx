@@ -4,9 +4,6 @@ import './App.css'
 import AdminEmailComposer from './AdminEmailComposer'
 import DailyViewCounter from './DailyViewCounter'
 
-// Set this to false once the Christmas campaign has ended.
-const christmasThemeEnabled = true
-
 type PriceUnit = 'M2' | 'KG' | 'DB'
 
 type ProblemFormState = {
@@ -754,14 +751,6 @@ function App() {
   const [workerSubmitMessage, setWorkerSubmitMessage] = useState('')
   const [workerRegistrationProfileImage, setWorkerRegistrationProfileImage] = useState<File | null>(null)
   const [workerRegistrationProfilePreview, setWorkerRegistrationProfilePreview] = useState('')
-
-  useEffect(() => {
-    document.documentElement.classList.toggle('christmas-theme', christmasThemeEnabled)
-
-    return () => {
-      document.documentElement.classList.remove('christmas-theme')
-    }
-  }, [])
 
   const [reviewForm, setReviewForm] = useState<ReviewFormState>({
     rating: '5',
