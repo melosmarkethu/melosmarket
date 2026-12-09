@@ -1114,18 +1114,18 @@ textarea:focus {
   height: 38px;
   content: '';
   background:
-    linear-gradient(#7d1827, #7d1827) 7% 0 / 1px 15px no-repeat,
-    linear-gradient(#7d1827, #7d1827) 24% 0 / 1px 24px no-repeat,
-    linear-gradient(#7d1827, #7d1827) 42% 0 / 1px 18px no-repeat,
-    linear-gradient(#7d1827, #7d1827) 59% 0 / 1px 27px no-repeat,
-    linear-gradient(#7d1827, #7d1827) 78% 0 / 1px 16px no-repeat,
-    linear-gradient(#7d1827, #7d1827) 94% 0 / 1px 23px no-repeat,
-    radial-gradient(circle, #e42538 0 6px, #ff8190 6.5px 7px, transparent 7.5px) 7% 12px / 16px 16px no-repeat,
-    radial-gradient(circle, #ffd45b 0 6px, #fff1a7 6.5px 7px, transparent 7.5px) 24% 21px / 16px 16px no-repeat,
-    radial-gradient(circle, #227a46 0 6px, #6cc787 6.5px 7px, transparent 7.5px) 42% 15px / 16px 16px no-repeat,
-    radial-gradient(circle, #e42538 0 6px, #ff8190 6.5px 7px, transparent 7.5px) 59% 24px / 16px 16px no-repeat,
-    radial-gradient(circle, #ffd45b 0 6px, #fff1a7 6.5px 7px, transparent 7.5px) 78% 13px / 16px 16px no-repeat,
-    radial-gradient(circle, #e42538 0 6px, #ff8190 6.5px 7px, transparent 7.5px) 94% 20px / 16px 16px no-repeat,
+    linear-gradient(#9b7a3d, #4d3819) 7% 0 / 1px 15px no-repeat,
+    linear-gradient(#9b7a3d, #4d3819) 24% 0 / 1px 24px no-repeat,
+    linear-gradient(#9b7a3d, #4d3819) 42% 0 / 1px 18px no-repeat,
+    linear-gradient(#9b7a3d, #4d3819) 59% 0 / 1px 27px no-repeat,
+    linear-gradient(#9b7a3d, #4d3819) 78% 0 / 1px 16px no-repeat,
+    linear-gradient(#9b7a3d, #4d3819) 94% 0 / 1px 23px no-repeat,
+    radial-gradient(circle at 31% 24%, #fff8f1 0 1px, #ff7b83 1.5px 2.5px, #d7162c 4.5px, #7f0e1e 6.5px, transparent 7.5px) 7% 12px / 16px 16px no-repeat,
+    radial-gradient(circle at 31% 24%, #fff9ce 0 1px, #ffe892 1.5px 2.5px, #d2a016 4.5px, #805d08 6.5px, transparent 7.5px) 24% 21px / 16px 16px no-repeat,
+    radial-gradient(circle at 31% 24%, #effff4 0 1px, #69d58e 1.5px 2.5px, #167641 4.5px, #074425 6.5px, transparent 7.5px) 42% 15px / 16px 16px no-repeat,
+    radial-gradient(circle at 31% 24%, #fff8f1 0 1px, #ff7b83 1.5px 2.5px, #d7162c 4.5px, #7f0e1e 6.5px, transparent 7.5px) 59% 24px / 16px 16px no-repeat,
+    radial-gradient(circle at 31% 24%, #fff9ce 0 1px, #ffe892 1.5px 2.5px, #d2a016 4.5px, #805d08 6.5px, transparent 7.5px) 78% 13px / 16px 16px no-repeat,
+    radial-gradient(circle at 31% 24%, #fff8f1 0 1px, #ff7b83 1.5px 2.5px, #d7162c 4.5px, #7f0e1e 6.5px, transparent 7.5px) 94% 20px / 16px 16px no-repeat,
     repeating-linear-gradient(165deg, transparent 0 5px, #7d1827 6px 8px, #b92538 9px 11px, #1d6b3d 12px 14px, transparent 15px 19px) top / 18px 12px repeat-x;
   box-shadow: 0 3px 8px rgba(125, 24, 39, 0.22);
   pointer-events: none;
@@ -1141,11 +1141,14 @@ textarea:focus {
   height: 148px;
   content: '';
   background:
-    radial-gradient(circle at 50% 10%, #ffe994 0 5px, transparent 5.5px),
-    radial-gradient(circle at 35% 44%, #e42538 0 5px, transparent 5.5px),
-    radial-gradient(circle at 65% 52%, #ffd45b 0 5px, transparent 5.5px),
-    radial-gradient(circle at 48% 68%, #e42538 0 5px, transparent 5.5px),
-    linear-gradient(135deg, #0d5c34, #23844d 48%, #0a4b2b);
+    radial-gradient(circle at 50% 8%, #fff8cc 0 2px, #e6b83b 3px 5px, transparent 5.5px),
+    linear-gradient(145deg, transparent 0 34%, rgba(245, 255, 250, 0.9) 35% 38%, transparent 39%) 15% 30% / 46px 24px no-repeat,
+    linear-gradient(145deg, transparent 0 34%, rgba(245, 255, 250, 0.9) 35% 38%, transparent 39%) 72% 54% / 46px 24px no-repeat,
+    radial-gradient(circle at 35% 44%, #ff8a91 0 1px, #d7192c 2px 5px, #7e0f1c 6px, transparent 6.5px),
+    radial-gradient(circle at 65% 52%, #fff0a5 0 1px, #d1a01b 2px 5px, #765806 6px, transparent 6.5px),
+    radial-gradient(circle at 48% 68%, #ff8a91 0 1px, #d7192c 2px 5px, #7e0f1c 6px, transparent 6.5px),
+    repeating-linear-gradient(30deg, rgba(174, 237, 194, 0.12) 0 2px, transparent 3px 8px),
+    linear-gradient(125deg, #063a21 0%, #126437 40%, #278a4c 58%, #084526 100%);
   clip-path: polygon(50% 0, 100% 77%, 79% 77%, 100% 100%, 0 100%, 21% 77%, 0 77%);
   filter: drop-shadow(0 10px 12px rgba(13, 92, 52, 0.2));
   opacity: 0.94;
