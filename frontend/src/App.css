@@ -1059,36 +1059,75 @@ textarea:focus {
   padding: 22px;
 }
 
-/* Seasonal accent for the highlighted-worker cards. Disable with christmasThemeEnabled in App.tsx. */
-.christmas-worker-card {
+/* Seasonal accent. Disable with christmasThemeEnabled in App.tsx. */
+.christmas-theme :where(
+  .search-panel,
+  .problem-panel,
+  .steps-panel,
+  .worker-card,
+  .job-row,
+  .worker-signup,
+  .campaign-card,
+  .dashboard-panel,
+  .supplier-card,
+  .supplier-profile-hero,
+  .promotion-card,
+  .admin-panel,
+  .profile-hero,
+  .profile-panel,
+  .reference-card,
+  .review-card,
+  .completion-card,
+  .trial-card
+) {
   position: relative;
   overflow: hidden;
-  border-color: rgba(22, 126, 67, 0.35);
-  background:
-    linear-gradient(135deg, rgba(247, 255, 249, 0.96), rgba(255, 255, 255, 0.98) 42%, rgba(255, 247, 247, 0.93)),
-    #ffffff;
 }
 
-.christmas-worker-card::before {
+.christmas-theme :where(
+  .search-panel,
+  .problem-panel,
+  .steps-panel,
+  .worker-card,
+  .job-row,
+  .worker-signup,
+  .campaign-card,
+  .dashboard-panel,
+  .supplier-card,
+  .supplier-profile-hero,
+  .promotion-card,
+  .admin-panel,
+  .profile-hero,
+  .profile-panel,
+  .reference-card,
+  .review-card,
+  .completion-card,
+  .trial-card
+)::before {
   position: absolute;
   top: 0;
   right: 0;
   left: 0;
-  height: 7px;
+  z-index: 2;
+  height: 20px;
   content: '';
   background:
-    radial-gradient(circle at 8% 50%, #c8262d 0 3px, transparent 3.5px),
-    radial-gradient(circle at 21% 50%, #d9a51e 0 3px, transparent 3.5px),
-    radial-gradient(circle at 35% 50%, #1b8c4d 0 3px, transparent 3.5px),
-    radial-gradient(circle at 50% 50%, #c8262d 0 3px, transparent 3.5px),
-    radial-gradient(circle at 64% 50%, #d9a51e 0 3px, transparent 3.5px),
-    radial-gradient(circle at 78% 50%, #1b8c4d 0 3px, transparent 3.5px),
-    radial-gradient(circle at 92% 50%, #c8262d 0 3px, transparent 3.5px),
-    linear-gradient(#215c39, #215c39) center / 100% 2px no-repeat;
-  opacity: 0.96;
+    radial-gradient(circle at 4% 40%, #d62839 0 3px, transparent 3.5px),
+    radial-gradient(circle at 16% 58%, #f5c542 0 3px, transparent 3.5px),
+    radial-gradient(circle at 28% 42%, #d62839 0 3px, transparent 3.5px),
+    radial-gradient(circle at 40% 58%, #f5c542 0 3px, transparent 3.5px),
+    radial-gradient(circle at 52% 42%, #d62839 0 3px, transparent 3.5px),
+    radial-gradient(circle at 64% 58%, #f5c542 0 3px, transparent 3.5px),
+    radial-gradient(circle at 76% 42%, #d62839 0 3px, transparent 3.5px),
+    radial-gradient(circle at 88% 58%, #f5c542 0 3px, transparent 3.5px),
+    radial-gradient(circle at 98% 42%, #d62839 0 3px, transparent 3.5px),
+    repeating-linear-gradient(165deg, transparent 0 5px, #1f6b3b 6px 8px, #2e8b57 9px 11px, transparent 12px 16px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 18px 18px;
+  box-shadow: 0 3px 8px rgba(17, 91, 47, 0.18);
+  pointer-events: none;
 }
 
-.christmas-worker-card::after {
+.christmas-theme :where(.worker-card, .job-row, .supplier-card, .promotion-card, .reference-card, .review-card)::after {
   position: absolute;
   right: -17px;
   bottom: -31px;
@@ -1101,7 +1140,26 @@ textarea:focus {
   transform: rotate(12deg);
 }
 
-.christmas-worker-card > * {
+.christmas-theme :where(
+  .search-panel,
+  .problem-panel,
+  .steps-panel,
+  .worker-card,
+  .job-row,
+  .worker-signup,
+  .campaign-card,
+  .dashboard-panel,
+  .supplier-card,
+  .supplier-profile-hero,
+  .promotion-card,
+  .admin-panel,
+  .profile-hero,
+  .profile-panel,
+  .reference-card,
+  .review-card,
+  .completion-card,
+  .trial-card
+) > * {
   position: relative;
   z-index: 1;
 }

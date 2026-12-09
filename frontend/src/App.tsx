@@ -754,6 +754,15 @@ function App() {
   const [workerSubmitMessage, setWorkerSubmitMessage] = useState('')
   const [workerRegistrationProfileImage, setWorkerRegistrationProfileImage] = useState<File | null>(null)
   const [workerRegistrationProfilePreview, setWorkerRegistrationProfilePreview] = useState('')
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('christmas-theme', christmasThemeEnabled)
+
+    return () => {
+      document.documentElement.classList.remove('christmas-theme')
+    }
+  }, [])
+
   const [reviewForm, setReviewForm] = useState<ReviewFormState>({
     rating: '5',
     text: '',
@@ -3087,16 +3096,11 @@ function App() {
     }
   }
 
-  const renderWorkerGrid = (
-    workers: WorkerCard[],
-    emptyTitle: string,
-    emptyDescription: string,
-    decorateHighlightedWorkers = false,
-  ) => (
+  const renderWorkerGrid = (workers: WorkerCard[], emptyTitle: string, emptyDescription: string) => (
     <div className="worker-grid">
       {workers.length > 0 ? workers.map((worker) => (
         <article
-          className={`worker-card worker-card-button${christmasThemeEnabled && decorateHighlightedWorkers && worker.topWorker ? ' christmas-worker-card' : ''}`}
+          className="worker-card worker-card-button"
           key={worker.id ?? worker.name}
           role="button"
           tabIndex={0}
@@ -5305,7 +5309,6 @@ function App() {
           highlightedWorkers,
           'Még nincs kiemelt szakember',
           'Az admin felületen Top szakember jelöléssel lehet szakembert kiemelni a főoldalra.',
-          true,
         )}
       </section>
 
