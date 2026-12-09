@@ -116,57 +116,6 @@
   box-shadow: 0 10px 24px rgba(22, 47, 37, 0.07);
 }
 
-.brand-logo-wrap {
-  position: relative;
-  display: block;
-  line-height: 0;
-}
-
-.brand-logo-wrap::before {
-  position: absolute;
-  top: -43%;
-  left: 4%;
-  z-index: 1;
-  width: 15%;
-  aspect-ratio: 1.1;
-  border: 1px solid rgba(126, 16, 29, 0.44);
-  border-radius: 48% 56% 30% 36%;
-  content: '';
-  background: linear-gradient(130deg, #f34a58 0%, #c91e31 42%, #8f1021 100%);
-  box-shadow: inset 6px 5px 8px rgba(255, 255, 255, 0.2), 0 5px 9px rgba(82, 11, 20, 0.2);
-  clip-path: polygon(8% 100%, 35% 12%, 49% 0, 100% 36%, 77% 50%, 96% 76%, 46% 52%, 30% 100%);
-  transform: rotate(-10deg);
-}
-
-.brand-logo-wrap::after {
-  position: absolute;
-  top: 38%;
-  left: 3%;
-  z-index: 2;
-  width: 15%;
-  aspect-ratio: 4.3;
-  border: 1px solid rgba(188, 198, 193, 0.72);
-  border-radius: 999px;
-  content: '';
-  background: linear-gradient(180deg, #ffffff 0%, #eef5f0 62%, #d7e3db 100%);
-  box-shadow: 0 3px 6px rgba(36, 58, 45, 0.16);
-  transform: rotate(-10deg);
-}
-
-.brand-logo-star {
-  position: absolute;
-  top: -31%;
-  left: 13%;
-  z-index: 3;
-  width: 5.5%;
-  aspect-ratio: 1;
-  border: 1px solid rgba(141, 91, 4, 0.55);
-  clip-path: polygon(50% 0, 61% 36%, 100% 38%, 69% 59%, 80% 100%, 50% 74%, 20% 100%, 31% 59%, 0 38%, 39% 36%);
-  background: radial-gradient(circle at 34% 30%, #fff8cc 0 10%, #f8d55a 27%, #be8514 72%, #825508 100%);
-  box-shadow: 0 2px 5px rgba(113, 72, 4, 0.26);
-  transform: rotate(12deg);
-}
-
 .header-prize-row {
   display: flex;
   width: 100%;
