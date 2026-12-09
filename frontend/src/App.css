@@ -1111,20 +1111,22 @@ textarea:focus {
   right: 0;
   left: 0;
   z-index: 2;
-  height: 24px;
+  height: 38px;
   content: '';
   background:
-    radial-gradient(circle at 4% 40%, #e52335 0 3px, transparent 3.7px),
-    radial-gradient(circle at 16% 58%, #ffd45b 0 3px, transparent 3.7px),
-    radial-gradient(circle at 28% 42%, #e52335 0 3px, transparent 3.7px),
-    radial-gradient(circle at 40% 58%, #ffd45b 0 3px, transparent 3.7px),
-    radial-gradient(circle at 52% 42%, #e52335 0 3px, transparent 3.7px),
-    radial-gradient(circle at 64% 58%, #ffd45b 0 3px, transparent 3.7px),
-    radial-gradient(circle at 76% 42%, #e52335 0 3px, transparent 3.7px),
-    radial-gradient(circle at 88% 58%, #ffd45b 0 3px, transparent 3.7px),
-    radial-gradient(circle at 98% 42%, #e52335 0 3px, transparent 3.7px),
-    repeating-linear-gradient(165deg, transparent 0 5px, #7d1827 6px 8px, #b92538 9px 11px, #1d6b3d 12px 14px, transparent 15px 19px);
-  background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 18px 18px;
+    linear-gradient(#7d1827, #7d1827) 7% 0 / 1px 15px no-repeat,
+    linear-gradient(#7d1827, #7d1827) 24% 0 / 1px 24px no-repeat,
+    linear-gradient(#7d1827, #7d1827) 42% 0 / 1px 18px no-repeat,
+    linear-gradient(#7d1827, #7d1827) 59% 0 / 1px 27px no-repeat,
+    linear-gradient(#7d1827, #7d1827) 78% 0 / 1px 16px no-repeat,
+    linear-gradient(#7d1827, #7d1827) 94% 0 / 1px 23px no-repeat,
+    radial-gradient(circle, #e42538 0 6px, #ff8190 6.5px 7px, transparent 7.5px) 7% 12px / 16px 16px no-repeat,
+    radial-gradient(circle, #ffd45b 0 6px, #fff1a7 6.5px 7px, transparent 7.5px) 24% 21px / 16px 16px no-repeat,
+    radial-gradient(circle, #227a46 0 6px, #6cc787 6.5px 7px, transparent 7.5px) 42% 15px / 16px 16px no-repeat,
+    radial-gradient(circle, #e42538 0 6px, #ff8190 6.5px 7px, transparent 7.5px) 59% 24px / 16px 16px no-repeat,
+    radial-gradient(circle, #ffd45b 0 6px, #fff1a7 6.5px 7px, transparent 7.5px) 78% 13px / 16px 16px no-repeat,
+    radial-gradient(circle, #e42538 0 6px, #ff8190 6.5px 7px, transparent 7.5px) 94% 20px / 16px 16px no-repeat,
+    repeating-linear-gradient(165deg, transparent 0 5px, #7d1827 6px 8px, #b92538 9px 11px, #1d6b3d 12px 14px, transparent 15px 19px) top / 18px 12px repeat-x;
   box-shadow: 0 3px 8px rgba(125, 24, 39, 0.22);
   pointer-events: none;
   animation: christmas-light-twinkle 2.4s ease-in-out infinite alternate;
