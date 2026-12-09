@@ -34,6 +34,53 @@ body {
   margin: 0;
 }
 
+html.christmas-season body::before,
+html.christmas-season body::after {
+  position: fixed;
+  inset: -20vh 0 0;
+  z-index: 50;
+  content: '';
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle, rgba(255, 255, 255, 0.9) 0 1px, transparent 1.8px),
+    radial-gradient(circle, rgba(240, 216, 142, 0.55) 0 1px, transparent 1.7px);
+  background-position: 8% 12%, 74% 28%;
+  background-size: 154px 174px, 232px 251px;
+  opacity: 0.48;
+  animation: winter-snowfall 22s linear infinite;
+}
+
+html.christmas-season body::after {
+  background-position: 32% 4%, 92% 18%;
+  background-size: 214px 245px, 172px 193px;
+  opacity: 0.28;
+  animation-duration: 31s;
+  animation-direction: reverse;
+}
+
+@keyframes winter-snowfall {
+  from { transform: translate3d(-12px, -8vh, 0); }
+  to { transform: translate3d(20px, 108vh, 0); }
+}
+
+@media (max-width: 900px) {
+  html.christmas-season body::after {
+    display: none;
+  }
+
+  html.christmas-season body::before {
+    opacity: 0.25;
+    animation-duration: 34s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.christmas-season body::before,
+  html.christmas-season body::after {
+    animation: none;
+  }
+}
+
 button,
 input,
 select,

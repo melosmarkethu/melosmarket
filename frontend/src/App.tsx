@@ -4,6 +4,8 @@ import './App.css'
 import AdminEmailComposer from './AdminEmailComposer'
 import DailyViewCounter from './DailyViewCounter'
 
+const christmasExperienceEnabled = true
+
 type PriceUnit = 'M2' | 'KG' | 'DB'
 
 type ProblemFormState = {
@@ -353,6 +355,18 @@ const externalUrl = (value?: string) => {
 
 const phoneHref = (phone: string) => `tel:${phone.replace(/[^\d+]/g, '')}`
 
+const getChristmasCountdown = () => {
+  const now = new Date()
+  const christmasDay = new Date(now.getFullYear(), 11, 25)
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate())
+
+  if (now.getMonth() !== 11 || today >= christmasDay) {
+    return null
+  }
+
+  return Math.ceil((christmasDay.getTime() - today.getTime()) / 86_400_000)
+}
+
 const PhoneHandsetIcon = () => (
   <svg className="phone-handset-icon" viewBox="0 0 24 24" aria-hidden="true">
     <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.78 19.78 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.78 19.78 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.89.32 1.76.59 2.6a2 2 0 0 1-.45 2.11L8 9.68a16 16 0 0 0 6.32 6.32l1.25-1.25a2 2 0 0 1 2.11-.45c.84.27 1.71.47 2.6.59A2 2 0 0 1 22 16.92z" />
@@ -674,6 +688,7 @@ const initialProblems: ProblemPost[] = [
 ]
 
 function App() {
+  const christmasDaysRemaining = getChristmasCountdown()
   const [selectedWorker, setSelectedWorker] = useState<WorkerCard | null>(null)
   const loadedWorkerSearchRoute = useRef('')
   const [selectedProblem, setSelectedProblem] = useState<ProblemPost | null>(null)
@@ -751,6 +766,18 @@ function App() {
   const [workerSubmitMessage, setWorkerSubmitMessage] = useState('')
   const [workerRegistrationProfileImage, setWorkerRegistrationProfileImage] = useState<File | null>(null)
   const [workerRegistrationProfilePreview, setWorkerRegistrationProfilePreview] = useState('')
+
+  useEffect(() => {
+    if (!christmasExperienceEnabled) {
+      return
+    }
+
+    document.documentElement.classList.add('christmas-season')
+
+    return () => {
+      document.documentElement.classList.remove('christmas-season')
+    }
+  }, [])
 
   const [reviewForm, setReviewForm] = useState<ReviewFormState>({
     rating: '5',
@@ -4605,7 +4632,10 @@ function App() {
     <main className="page-shell">
       <header className="site-header">
         <a className="brand" href="#top" aria-label="Melos Market főoldal">
-          <img className="brand-logo" src="/melosmarket-logo.png" alt="Melos Market" />
+          <span className="brand-logo-wrap">
+            <img className="brand-logo" src="/melosmarket-logo.png" alt="Melos Market" />
+            <span className="brand-seasonal-star" aria-hidden="true" />
+          </span>
         </a>
 
         <DailyViewCounter apiBaseUrl={apiBaseUrl} />
@@ -4965,6 +4995,14 @@ function App() {
         </div>
       )}
 
+      <section className="christmas-welcome" aria-label="Karácsonyi üdvözlet">
+        <span className="christmas-welcome-icon" aria-hidden="true">&#10022;</span>
+        <p>Ünnepi időszakban is összekötjük a segítséget kérőket a megbízható szakemberekkel.</p>
+        {christmasDaysRemaining !== null && (
+          <span className="christmas-countdown">Karácsonyig {christmasDaysRemaining} nap</span>
+        )}
+      </section>
+
       <section className="hero-section" id="top">
         <div className="hero-copy">
           {!currentUser && (
@@ -5159,12 +5197,12 @@ function App() {
               )}
             </div>
           )}
-          <p className="eyebrow">Helyi szakemberek, felesleges találgatás nélkül</p>
-          <h1>Találj megbízható szakembert javításhoz, felújításhoz és sürgős munkákhoz.</h1>
+          <p className="eyebrow">Melos Market ünnepi időszak</p>
+          <h1>Karácsonykor is számíthatsz a szakemberekre!</h1>
           <p className="hero-text">
             <strong>
-              Az ügyfelek kereshetnek szakembereket vagy feltölthetik a problémájukat.
-              A szakemberek pedig megtalálhatják a közelben lévő, hozzájuk illő munkákat.
+              Találd meg a megfelelő szakembert, vagy mutasd meg, mit tudsz! A MelosMarket összeköt
+              azokkal, akiknek szükségük van a segítségedre.
             </strong>
           </p>
 
@@ -5912,6 +5950,7 @@ function App() {
       </section>
 
       <footer className="site-footer">
+        <p className="footer-seasonal-note">Békés ünnepeket és sikeres közös munkákat kíván a Melos Market.</p>
         <a href="/aszf.html">Általános Szerződési Feltételek (ÁSZF)</a>
         <a href="/adatkezeles.html">Adatkezelési tájékoztató</a>
         <a href="/ertekelesi-szabalyzat.html">Értékelési és véleményezési szabályzat</a>
