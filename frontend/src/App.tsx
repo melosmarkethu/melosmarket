@@ -4,6 +4,9 @@ import './App.css'
 import AdminEmailComposer from './AdminEmailComposer'
 import DailyViewCounter from './DailyViewCounter'
 
+// Set this to false once the Christmas campaign has ended.
+const christmasThemeEnabled = true
+
 type PriceUnit = 'M2' | 'KG' | 'DB'
 
 type ProblemFormState = {
@@ -3084,11 +3087,16 @@ function App() {
     }
   }
 
-  const renderWorkerGrid = (workers: WorkerCard[], emptyTitle: string, emptyDescription: string) => (
+  const renderWorkerGrid = (
+    workers: WorkerCard[],
+    emptyTitle: string,
+    emptyDescription: string,
+    decorateHighlightedWorkers = false,
+  ) => (
     <div className="worker-grid">
       {workers.length > 0 ? workers.map((worker) => (
         <article
-          className="worker-card worker-card-button"
+          className={`worker-card worker-card-button${christmasThemeEnabled && decorateHighlightedWorkers && worker.topWorker ? ' christmas-worker-card' : ''}`}
           key={worker.id ?? worker.name}
           role="button"
           tabIndex={0}
@@ -5297,6 +5305,7 @@ function App() {
           highlightedWorkers,
           'Még nincs kiemelt szakember',
           'Az admin felületen Top szakember jelöléssel lehet szakembert kiemelni a főoldalra.',
+          true,
         )}
       </section>
 
